@@ -31,13 +31,23 @@ Este projeto implementa um backend simples de loja/gestão de pedidos com os seg
 app/
 ├── main.py                     # aplicação FastAPI e inclusão de rotas
 ├── core/
+│   ├── config.py               # configurações e contexto de autenticação
 │   └── dependencies.py         # criação de sessão e validação JWT
 ├── database/
+│   ├── session.py              # engine e sessão do banco
 │   └── models.py               # modelos ORM do banco de dados
+├── repositories/
+│   ├── user_repository.py      # acesso a dados de usuários
+│   ├── product_repository.py   # acesso a dados de produtos
+│   └── order_repository.py     # acesso a dados de pedidos
 ├── routes/
 │   ├── auth_routes.py          # cadastro, login e autenticação
 │   ├── order_routes.py         # criação/listagem de pedidos
 │   └── Products_routes.py      # CRUD de produtos
+├── services/
+│   ├── auth_service.py         # regras de autenticação
+│   ├── product_service.py      # regras de produtos
+│   └── order_service.py        # regras de pedidos
 └── schemas/
     ├── Orders_eschema.py
     ├── Product_eschema.py

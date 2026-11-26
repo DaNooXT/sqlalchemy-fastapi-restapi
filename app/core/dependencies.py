@@ -1,8 +1,8 @@
-from fastapi import Depends, HTTPException, status
-from app.main import SECRET_KEY, ALGORITHM, oauth2_schema
+from fastapi import Depends, HTTPException
 from sqlalchemy.orm import sessionmaker, Session
-from app.database.models import db
-from app.database.models import users
+from app.core.config import SECRET_KEY, ALGORITHM, oauth2_schema
+from app.database.session import db
+from app.repositories.user_repository import UserRepository
 from jose import JWTError, jwt
 from jose.exceptions import ExpiredSignatureError
 
@@ -31,7 +31,7 @@ def verify_token (token: str = Depends(oauth2_schema), session: Session = Depend
     if not usuario_id: 
         raise HTTPException(status_code=401, detail="Acesso nagado")
     
-    usuario = session.query(users).filter(users.id == int(usuario_id)).first()
+    usuario = UserRepository(session).get_by_id(int(usuario_id))
 
     if not usuario:
         raise HTTPException(status_code=400, detail="Acesso nageado")
